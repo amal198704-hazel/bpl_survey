@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="ml">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#1a5276">
+    <link rel="apple-touch-icon" href="./icon-192.png">
+    <title>ബി.പി.എൽ. സർവേ & K-SMART റിപ്പോർട്ട്</title>
+    <style>
+        :root {
+            --primary: #1a5276;
+            --primary-light: #eaf2f8;
+            --success: #1e8449;
+            --success-bg: #e9f7ef;
+            --danger: #b03a2e;
+            --danger-bg: #fdedec;
+            --text: #1c2833;
+            --muted: #566573;
+            --border: #d5dbdb;
+            --bg: #f4f6f7;
+            --card: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, "Noto Sans Malayalam", "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            padding-bottom: 100px;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: #ffffff;
+            padding: 14px 16px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        header h1 {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 0.78rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 740px;
+            margin: 14px auto;
+            padding: 0 12px;
+        }
+
+        .view {
+            display: none;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 14px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .card h2 {
+            font-size: 0.98rem;
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+        }
+
+        .top-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 180px;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.92rem;
+        }
+
+        .record-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            transition: background 0.15s;
+        }
+
+        .record-card:hover {
+            background: var(--primary-light);
+        }
+
+        .record-info h3 {
+            font-size: 0.96rem;
+            color: var(--text);
+            margin-bottom: 2px;
+        }
+
+        .record-meta {
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        .record-badge {
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .pill {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 14px;
+            font-size: 0.76rem;
+            font-weight: 700;
+        }
+
+        .pill-eligible {
+            background: var(--success-bg);
+            color: var(--success);
+            border: 1px solid #a9dfbf;
+        }
+
+        .pill-ineligible {
+            background: var(--danger-bg);
+            color: var(--danger);
+            border: 1px solid #f5b7b1;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        @media (max-width: 520px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .field {
+            margin-bottom: 12px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 0.84rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.92rem;
+            background: #fff;
+            color: var(--text);
+        }
+
+        .option-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            background: #fff;
+        }
+
+        .option-item input {
+            margin-top: 4px;
+            transform: scale(1.15);
+            flex-shrink: 0;
+        }
+
+        .multi-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            margin-bottom: 8px;
+            background: #fff;
+        }
+
+        .multi-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .multi-controls select {
+            width: 72px;
+            padding: 6px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .option-text {
+            flex: 1;
+            font-size: 0.89rem;
+        }
+
+        .badge-pts {
+            background: var(--primary-light);
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.78rem;
+            padding: 3px 8px;
+            border-radius: 12px;
+            min-width: 40px;
+            text-align: center;
+        }
+
+        .veo-banner {
+            background: var(--primary-light);
+            border: 1px solid #aed6f1;
+            border-radius: 6px;
+            padding: 8px 12px;
+            margin-bottom: 12px;
+            font-size: 0.82rem;
+            color: var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 10px 14px;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .btn-pdf {
+            background: var(--success);
+            color: #fff;
+        }
+
+        .btn-secondary {
+            background: #e5e8e8;
+            color: var(--text);
+        }
+
+        .detail-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+        }
+
+        .detail-table th,
+        .detail-table td {
+            border: 1px solid var(--border);
+            padding: 6px 8px;
+            font-size: 0.85rem;
+            text-align: left;
+        }
+
+        .detail-table th {
+            background: var(--primary-light);
+        }
+
+        .cert-box {
+            margin-top: 14px;
+            padding: 12px;
+            border: 1px solid var(--primary);
+            background: var(--primary-light);
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+
+        .sticky-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #ffffff;
+            border-top: 2px solid var(--border);
+            padding: 10px 16px;
+            box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.08);
+            z-index: 20;
+            display: none;
+        }
+
+        .sticky-footer.active {
+            display: block;
+        }
+
+        .footer-inner {
+            max-width: 740px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .loading-text {
+            text-align: center;
+            color: var(--muted);
+            padding: 20px;
+            font-size: 0.9rem;
+        }
+
+        #printReport {
+            display: none;
+        }
+
+        @media print {
+            body {
+                background: #ffffff;
+                padding: 0;
+                color: #000000;
+                margin: 0;
+            }
+
+            header,
+            .container,
+            .sticky-footer {
+                display: none !important;
+            }
+
+            #printReport {
+                display: block !important;
+                padding: 8px 14px;
+                font-size: 11pt;
+                line-height: 1.45;
+            }
+
+            .print-header {
+                text-align: center;
+                border-bottom: 2px solid #000;
+                padding-bottom: 8px;
+                margin-bottom: 12px;
+            }
+
+            .print-header h1 {
+                font-size: 14pt;
+                margin-bottom: 4px;
+                font-weight: 700;
+            }
+
+            .print-header h2 {
+                font-size: 10.5pt;
+                font-weight: 600;
+            }
+
+            .print-meta {
+                width: 100%;
+                border-collapse: collapse;
+                margin-bottom: 12px;
+            }
+
+            .print-meta td {
+                padding: 5px 8px;
+                border: 1px solid #444;
+                font-size: 10pt;
+            }
+
+            .print-table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-bottom: 10px;
+            }
+
+            .print-table th,
+            .print-table td {
+                border: 1px solid #000;
+                padding: 5px 7px;
+                font-size: 9.8pt;
+                text-align: left;
+            }
+
+            .print-table th {
+                background: #eaeaea;
+            }
+
+            .print-center {
+                text-align: center !important;
+            }
+
+            .print-right {
+                text-align: right !important;
+            }
+
+            .print-section-row td {
+                background: #f5f5f5;
+                font-weight: 700;
+            }
+
+            .print-total-row td {
+                background: #eaeaea;
+                font-weight: 700;
+                font-size: 10.5pt;
+            }
+
+            /* Forces certification & signature onto Page 2 */
+            .print-page-2 {
+                page-break-before: always;
+                break-before: page;
+                padding-top: 24px;
+            }
+
+            .print-cert {
+                font-size: 11.5pt;
+                line-height: 1.8;
+                text-align: justify;
+                margin-bottom: 24px;
+            }
+
+            .print-sign {
+                margin-top: 56px;
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-end;
+                font-size: 11pt;
+                line-height: 1.6;
+            }
+
+            @page {
+                size: A4 portrait;
+                margin: 12mm;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>ബി.പി.എൽ. സർവേ & K-SMART റിപ്പോർട്ട്</h1>
+        <p>സ.ഉ.(കൈ) നം 16/2011/തസ്വഭവ — പേജ് 2 & 3</p>
+    </header>
+
+    <div class="container">
+
+        <!-- VIEW 1: Saved Records List -->
+        <div id="listView" class="view active">
+            <div class="top-bar">
+                <input type="text" id="searchInput" class="search-input"
+                    placeholder="പേര്, വാർഡ്, വീട്ടുനമ്പർ, റേഷൻ കാർഡ് തിരയുക..." oninput="renderList()">
+                <button type="button" class="btn-primary" onclick="openNewSurvey()">+ പുതിയ സർവേ</button>
+                <button type="button" class="btn-secondary" onclick="fetchRecords()">പുതുക്കുക</button>
+            </div>
+            <div id="recordsContainer">
+                <div class="loading-text">വിവരങ്ങൾ ലഭ്യമാക്കുന്നു...</div>
+            </div>
+        </div>
+
+        <!-- VIEW 2: VEO Details Form (Auto-saved in device localStorage) -->
+        <div id="veoView" class="view">
+            <div class="top-bar">
+                <button type="button" class="btn-secondary" onclick="showView('listView')">← പട്ടികയിലേക്ക്
+                    മടങ്ങുക</button>
+            </div>
+            <form id="veoForm" onsubmit="return saveVeoAndNext(event);">
+                <div class="card">
+                    <h2>വില്ലേജ് എക്സ്റ്റൻഷൻ ഓഫീസറുടെ (VEO) വിവരങ്ങൾ</h2>
+                    <p style="font-size:0.82rem;color:var(--muted);margin-bottom:12px;">
+                        ഈ വിവരങ്ങൾ ഡിവൈസിൽ സേവ് ആകും. അടുത്ത തവണ സർവേ തുടങ്ങുമ്പോൾ ഇവ തനിയെ കാണിക്കും.
+                    </p>
+                    <div class="field">
+                        <label for="veoName">വി.ഇ.ഒ. യുടെ പേര്</label>
+                        <input type="text" id="veoName" placeholder="ഉദാ: അജയകുമാർ" required>
+                    </div>
+                    <div class="field">
+                        <label for="veoGrade">ഗ്രേഡ്</label>
+                        <input type="text" id="veoGrade" placeholder="ഉദാ: വി.ഇ.ഒ ഗ്രേഡ് II" required>
+                    </div>
+                    <div class="field">
+                        <label for="veoCircle">സർക്കിളിന്റെ പേര് (സ്ഥലം)</label>
+                        <input type="text" id="veoCircle" placeholder="ഉദാ: ചമ്രവട്ടം സർക്കിൾ" required>
+                    </div>
+                    <div class="field">
+                        <label for="veoPanchayath">പഞ്ചായത്തിന്റെ പേര്</label>
+                        <input type="text" id="veoPanchayath" placeholder="ഉദാ: തൃപ്രങ്ങോട് ഗ്രാമപഞ്ചായത്ത്" required>
+                    </div>
+                    <div class="btn-row" style="margin-top:14px;">
+                        <button type="submit" class="btn-primary" style="flex:1;">നെക്സ്റ്റ് (ചോദ്യങ്ങളിലേക്ക്)
+                            →</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- VIEW 3: Survey Entry / Edit Form -->
+        <div id="formView" class="view">
+            <div class="top-bar">
+                <button type="button" class="btn-secondary" onclick="showView('veoView')">← VEO വിവരങ്ങൾ</button>
+            </div>
+
+            <div class="veo-banner">
+                <span id="veoBannerText">VEO: —</span>
+                <button type="button" class="btn-secondary" style="padding:4px 10px;font-size:0.78rem;"
+                    onclick="showView('veoView')">മാറ്റുക</button>
+            </div>
+
+            <form id="bplForm" onsubmit="return saveSurvey(event);">
+                <div class="card">
+                    <h2>അടിസ്ഥാന വിവരങ്ങൾ</h2>
+                    <div class="grid-2">
+                        <div class="field">
+                            <label for="ward">വാർഡ്</label>
+                            <select id="ward" required>
+                                <option value="">-- വാർഡ് തിരഞ്ഞെടുക്കുക --</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="houseNo">വീട്ടുനമ്പർ</label>
+                            <input type="text" id="houseNo" placeholder="ഉദാ: 12/345" required>
+                        </div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="field">
+                            <label for="applicantName">അപേക്ഷകന്റെ / ഗൃഹനാഥന്റെ പേര്</label>
+                            <input type="text" id="applicantName" required>
+                        </div>
+                        <div class="field">
+                            <label for="rationCard">റേഷൻ കാർഡ് നമ്പർ</label>
+                            <input type="text" id="rationCard" placeholder="റേഷൻ കാർഡ് നമ്പർ">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>എ. ശേഷിക്കുറവിനെ അടിസ്ഥാനമാക്കിയുള്ള സൂചകങ്ങൾ</h2>
+                    <label class="option-item">
+                        <input type="checkbox" id="a1" onchange="recalculate()">
+                        <span class="option-text">1. സ്ത്രീ ഗൃഹനാഥയായ കുടുംബം</span>
+                        <span class="badge-pts" id="a1Pts">0</span>
+                    </label>
+                    <div class="multi-row">
+                        <span class="option-text">2. അവിവാഹിതയായ അമ്മ / ഉപേക്ഷിക്കപ്പെട്ട സ്ത്രീ / വിധവ (ഒരാൾക്ക്
+                            5)</span>
+                        <div class="multi-controls">
+                            <select id="a2" class="count-select" onchange="recalculate()"></select>
+                            <span class="badge-pts" id="a2Pts">0</span>
+                        </div>
+                    </div>
+                    <div class="multi-row">
+                        <span class="option-text">3. മാരകമായ രോഗങ്ങൾ (ഒരാൾക്ക് 5)</span>
+                        <div class="multi-controls">
+                            <select id="a3" class="count-select" onchange="recalculate()"></select>
+                            <span class="badge-pts" id="a3Pts">0</span>
+                        </div>
+                    </div>
+                    <div class="multi-row">
+                        <span class="option-text">4. സ്ഥിരവരുമാനമുള്ള തൊഴിൽ ഇല്ലാത്തവർ (ഒരാൾക്ക് 5)</span>
+                        <div class="multi-controls">
+                            <select id="a4" class="count-select" onchange="recalculate()"></select>
+                            <span class="badge-pts" id="a4Pts">0</span>
+                        </div>
+                    </div>
+                    <div class="multi-row">
+                        <span class="option-text">5. സ്കൂൾ വിദ്യാഭ്യാസം ഉപേക്ഷിച്ചവർ — 20 വയസ്സിൽ താഴെ (ഒരാൾക്ക്
+                            5)</span>
+                        <div class="multi-controls">
+                            <select id="a5" class="count-select" onchange="recalculate()"></select>
+                            <span class="badge-pts" id="a5Pts">0</span>
+                        </div>
+                    </div>
+                    <div class="multi-row">
+                        <span class="option-text">6. വൃദ്ധർ — 65 വയസ്സിന് മുകളിൽ (ഒരാൾക്ക് 5)</span>
+                        <div class="multi-controls">
+                            <select id="a6" class="count-select" onchange="recalculate()"></select>
+                            <span class="badge-pts" id="a6Pts">0</span>
+                        </div>
+                    </div>
+                    <div class="multi-row">
+                        <span class="option-text">7. ശാരീരിക / മാനസിക വെല്ലുവിളികൾ നേരിടുന്നവർ (ഒരാൾക്ക് 10)</span>
+                        <div class="multi-controls">
+                            <select id="a7" class="count-select" onchange="recalculate()"></select>
+                            <span class="badge-pts" id="a7Pts">0</span>
+                        </div>
+                    </div>
+                    <div class="field" style="margin-top: 12px;">
+                        <label for="a8">8. പ്രത്യേക വിഭാഗം / മുഖ്യതൊഴിൽ (10 മാർക്ക്)</label>
+                        <select id="a8" onchange="recalculate()">
+                            <option value="">-- ബാധകമല്ല (0 മാർക്ക്) --</option>
+                            <option value="കൂലിവേല">1. കൂലിവേല</option>
+                            <option value="പട്ടികജാതി">2. പട്ടികജാതി</option>
+                            <option value="പരമ്പരാഗത മീൻപിടുത്തക്കാർ">3. പരമ്പരാഗത മീൻപിടുത്തക്കാർ</option>
+                            <option value="പട്ടികവർഗ്ഗം">4. പട്ടികവർഗ്ഗം</option>
+                            <option value="കെട്ടിട നിർമ്മാണപ്പണി സഹായി">5. കെട്ടിട നിർമ്മാണപ്പണി സഹായി</option>
+                            <option value="മത്സ്യവ്യാപാരവുമായി ബന്ധപ്പെട്ടവർ">6. മത്സ്യവ്യാപാരവുമായി ബന്ധപ്പെട്ടവർ
+                            </option>
+                            <option value="ഹോട്ടൽ തൊഴിലാളികൾ">7. ഹോട്ടൽ തൊഴിലാളികൾ</option>
+                            <option value="ചെറുകിട വ്യാപാര സ്ഥാപനങ്ങളിൽ ജോലി">8. ചെറുകിട വ്യാപാര സ്ഥാപനങ്ങളിൽ ജോലി
+                            </option>
+                            <option value="തയ്യൽക്കട / എംബ്രോയിഡറി">9. തയ്യൽക്കട / എംബ്രോയിഡറി</option>
+                            <option value="കയർ തൊഴിലാളി">10. കയർ തൊഴിലാളി</option>
+                            <option value="ചുമട്ടുതൊഴിലാളി">11. ചുമട്ടുതൊഴിലാളി</option>
+                            <option value="വർക്ക്ഷോപ്പ് തൊഴിലാളികൾ">12. വർക്ക്ഷോപ്പ് തൊഴിലാളികൾ</option>
+                            <option value="തട്ടുകട / പെട്ടിക്കട നടത്തുന്നവർ">13. തട്ടുകട / പെട്ടിക്കട നടത്തുന്നവർ
+                            </option>
+                            <option value="തോട്ടം തൊഴിലാളി">14. തോട്ടം തൊഴിലാളി</option>
+                            <option value="അന്യഗൃഹങ്ങളിൽ വീട്ടുജോലി">15. അന്യഗൃഹങ്ങളിൽ വീട്ടുജോലി</option>
+                            <option value="കശുവണ്ടി തൊഴിലാളി">16. കശുവണ്ടി തൊഴിലാളി</option>
+                            <option value="സ്വർണ്ണപ്പണിക്കാർ">17. സ്വർണ്ണപ്പണിക്കാർ</option>
+                            <option value="ബീഡി തൊഴിലാളി">18. ബീഡി തൊഴിലാളി</option>
+                            <option value="തെങ്ങ് / പന കയറ്റ തൊഴിലാളി">19. തെങ്ങ് / പന കയറ്റ തൊഴിലാളി</option>
+                            <option value="ബാർബർ">20. ബാർബർ</option>
+                            <option value="ഇരുമ്പ് പണിക്കാർ (കൊല്ലപ്പണി)">21. ഇരുമ്പ് പണിക്കാർ (കൊല്ലപ്പണി)</option>
+                            <option value="പച്ചക്കറി കച്ചവടം">22. പച്ചക്കറി കച്ചവടം</option>
+                            <option value="ഭക്ഷ്യേതര വസ്തുക്കൾ കൊണ്ടുനടന്ന് വിൽക്കുന്നവർ">23. ഭക്ഷ്യേതര വസ്തുക്കൾ
+                                വിൽക്കുന്നവർ</option>
+                            <option value="ലോട്ടറി ടിക്കറ്റ് വിൽപ്പന">24. ലോട്ടറി ടിക്കറ്റ് വിൽപ്പന</option>
+                            <option value="മത്സ്യ സംസ്കരണശാല തൊഴിലാളികൾ">25. മത്സ്യ സംസ്കരണശാല തൊഴിലാളികൾ</option>
+                            <option value="വഴിയോര വാണിഭക്കാർ">26. വഴിയോര വാണിഭക്കാർ</option>
+                            <option value="കരകൗശല തൊഴിലാളി">27. കരകൗശല തൊഴിലാളി</option>
+                            <option value="മൺപാത്ര നിർമ്മാണം">28. മൺപാത്ര നിർമ്മാണം</option>
+                            <option value="ഈറ, മുള, പനമ്പ് പണിക്കാർ">29. ഈറ, മുള, പനമ്പ് പണിക്കാർ</option>
+                            <option value="അലക്കുകാർ">30. അലക്കുകാർ</option>
+                        </select>
+                    </div>
+                    <label class="option-item">
+                        <input type="checkbox" id="a9" onchange="recalculate()">
+                        <span class="option-text">9. ആശ്രയ ഗുണഭോക്താവ്</span>
+                        <span class="badge-pts" id="a9Pts">0</span>
+                    </label>
+                </div>
+
+                <div class="card">
+                    <h2>ബി. ഉടമസ്ഥാവകാശങ്ങളെ അടിസ്ഥാനമാക്കിയുള്ള സൂചകങ്ങൾ</h2>
+                    <div class="field">
+                        <label>1 & 2. ഭൂമിയുടെ സ്ഥിതി</label>
+                        <label class="option-item">
+                            <input type="radio" name="b_land" value="none" checked onchange="recalculate()">
+                            <span class="option-text">സ്വന്തമായി ഭൂമിയുണ്ട്</span>
+                            <span class="badge-pts">0</span>
+                        </label>
+                        <label class="option-item">
+                            <input type="radio" name="b_land" value="landless" onchange="recalculate()">
+                            <span class="option-text">വീടുവയ്ക്കുന്നതിന് ഭൂമിയില്ല</span>
+                            <span class="badge-pts">10</span>
+                        </label>
+                        <label class="option-item">
+                            <input type="radio" name="b_land" value="poramboke" onchange="recalculate()">
+                            <span class="option-text">പുറമ്പോക്കിൽ താമസിക്കുന്നവർ</span>
+                            <span class="badge-pts">20</span>
+                        </label>
+                    </div>
+                    <div class="field">
+                        <label>3. വീടിന്റെ സ്ഥിതി</label>
+                        <label class="option-item">
+                            <input type="radio" name="b_house" value="good" checked onchange="recalculate()">
+                            <span class="option-text">നല്ല / പൂർത്തിയായ വീടുണ്ട്</span>
+                            <span class="badge-pts">0</span>
+                        </label>
+                        <label class="option-item">
+                            <input type="radio" name="b_house" value="houseless" onchange="recalculate()">
+                            <span class="option-text">എ. വീടില്ല</span>
+                            <span class="badge-pts">10</span>
+                        </label>
+                        <label class="option-item">
+                            <input type="radio" name="b_house" value="hut" onchange="recalculate()">
+                            <span class="option-text">ബി. കുടിൽ</span>
+                            <span class="badge-pts">7</span>
+                        </label>
+                        <label class="option-item">
+                            <input type="radio" name="b_house" value="thatched" onchange="recalculate()">
+                            <span class="option-text">സി. ഓല / പുല്ല് മേഞ്ഞത്</span>
+                            <span class="badge-pts">5</span>
+                        </label>
+                        <label class="option-item">
+                            <input type="radio" name="b_house" value="dilapidated" onchange="recalculate()">
+                            <span class="option-text">ഡി. ഭാഗികമായി പൂർത്തിയായത് / ജീർണ്ണിച്ചത്</span>
+                            <span class="badge-pts">3</span>
+                        </label>
+                    </div>
+                    <label class="option-item">
+                        <input type="checkbox" id="b4" onchange="recalculate()">
+                        <span class="option-text">4. സുരക്ഷിതമായ കക്കൂസില്ല</span>
+                        <span class="badge-pts">5</span>
+                    </label>
+                    <label class="option-item">
+                        <input type="checkbox" id="b5" onchange="recalculate()">
+                        <span class="option-text">5. 500 മീറ്റർ ചുറ്റളവിൽ കുടിവെള്ളം ലഭ്യമല്ല (കുന്നിൻ പ്രദേശം: 100
+                            മീ.)</span>
+                        <span class="badge-pts">5</span>
+                    </label>
+                    <label class="option-item">
+                        <input type="checkbox" id="b6" onchange="recalculate()">
+                        <span class="option-text">6. വൈദ്യുതി ലഭ്യമല്ല</span>
+                        <span class="badge-pts">5</span>
+                    </label>
+                </div>
+
+                <div class="card">
+                    <div class="btn-row">
+                        <button type="submit" id="saveBtn" class="btn-primary" style="flex:1;">Google Sheet-ൽ സേവ്
+                            ചെയ്യുക</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- VIEW 4: Person Details / Q&A View -->
+        <div id="detailView" class="view">
+            <div class="top-bar">
+                <button type="button" class="btn-secondary" onclick="showView('listView')">← പട്ടികയിലേക്ക്
+                    മടങ്ങുക</button>
+                <button type="button" class="btn-primary" onclick="editCurrentRecord()">എഡിറ്റ് ചെയ്യുക</button>
+                <button type="button" class="btn-pdf" onclick="printCurrentRecord()">PDF ഡൗൺലോഡ് ചെയ്യുക
+                    (K-SMART)</button>
+            </div>
+            <div id="detailContent" class="card"></div>
+        </div>
+
+    </div>
+
+    <!-- Live score footer shown only in form view -->
+    <div id="stickyFooter" class="sticky-footer">
+        <div class="footer-inner">
+            <div>
+                <strong id="scoreText">ആകെ മാർക്ക്: 0</strong>
+                <div id="scoreBreakdown" style="font-size:0.78rem;color:var(--muted);">എ: 0 | ബി: 0</div>
+            </div>
+            <span id="statusPill" class="pill pill-ineligible">അർഹതയില്ല</span>
+        </div>
+    </div>
+
+    <!-- Print / PDF Layout -->
+    <div id="printReport"></div>
+
+    <script>
+        // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL HERE
+        var API_URL = "https://script.google.com/macros/s/AKfycbxeZuxG6DNIBFvME74EsimO11ECPphmtdXz7MRlooED_3vDrY_DPn1IhTjJ4moiAT9wJg/exec";
+
+        var allRecords = [];
+        var activeRecord = null;
+        var editingSurveyId = null;
+        var editingDate = null;
+        var VEO_STORAGE_KEY = "bpl_veo_profile_v1";
+
+        function loadVeoProfile() {
+            var saved = null;
+            try {
+                saved = JSON.parse(localStorage.getItem(VEO_STORAGE_KEY));
+            } catch (e) {
+                saved = null;
+            }
+            if (saved) {
+                document.getElementById("veoName").value = saved.name || "";
+                document.getElementById("veoGrade").value = saved.grade || "";
+                document.getElementById("veoCircle").value = saved.circle || "";
+                document.getElementById("veoPanchayath").value = saved.panchayath || "";
+                return saved;
+            }
+            return { name: "", grade: "", circle: "", panchayath: "" };
+        }
+
+        function updateVeoBanner() {
+            var p = loadVeoProfile();
+            var banner = document.getElementById("veoBannerText");
+            if (p.name || p.panchayath) {
+                banner.textContent = p.name + " (" + p.grade + ") — " + p.circle + ", " + p.panchayath;
+            } else {
+                banner.textContent = "VEO വിവരങ്ങൾ ചേർത്തിട്ടില്ല";
+            }
+        }
+
+        function saveVeoAndNext(event) {
+            event.preventDefault();
+            var profile = {
+                name: document.getElementById("veoName").value.trim(),
+                grade: document.getElementById("veoGrade").value.trim(),
+                circle: document.getElementById("veoCircle").value.trim(),
+                panchayath: document.getElementById("veoPanchayath").value.trim()
+            };
+            try {
+                localStorage.setItem(VEO_STORAGE_KEY, JSON.stringify(profile));
+            } catch (e) {
+                // Ignore storage errors
+            }
+            updateVeoBanner();
+            showView("formView");
+            return false;
+        }
+
+        function initWards() {
+            var wardSelect = document.getElementById("ward");
+            var i = 1;
+            for (i = 1; i <= 24; i++) {
+                var opt = document.createElement("option");
+                var num = i < 10 ? "0" + i : String(i);
+                opt.value = "Ward-" + num;
+                opt.textContent = "Ward-" + num;
+                wardSelect.appendChild(opt);
+            }
+        }
+
+        function initPersonCounts() {
+            var selects = document.querySelectorAll(".count-select");
+            var i = 0;
+            var c = 0;
+            for (i = 0; i < selects.length; i++) {
+                for (c = 0; c <= 5; c++) {
+                    var opt = document.createElement("option");
+                    opt.value = String(c);
+                    opt.textContent = c === 0 ? "0" : c + " പേർ";
+                    selects[i].appendChild(opt);
+                }
+            }
+        }
+
+        function showView(viewId) {
+            var views = document.querySelectorAll(".view");
+            var i = 0;
+            for (i = 0; i < views.length; i++) {
+                views[i].classList.remove("active");
+            }
+            document.getElementById(viewId).classList.add("active");
+
+            var footer = document.getElementById("stickyFooter");
+            if (viewId === "formView") {
+                footer.classList.add("active");
+            } else {
+                footer.classList.remove("active");
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function openNewSurvey() {
+            editingSurveyId = null;
+            editingDate = null;
+            document.getElementById("bplForm").reset();
+            document.getElementById("saveBtn").textContent = "Google Sheet-ൽ സേവ് ചെയ്യുക";
+            loadVeoProfile();
+            recalculate();
+            showView("veoView");
+        }
+
+        function setRadioValue(name, value) {
+            var radios = document.getElementsByName(name);
+            var i = 0;
+            for (i = 0; i < radios.length; i++) {
+                radios[i].checked = (radios[i].value === value);
+            }
+        }
+
+        function editCurrentRecord() {
+            if (!activeRecord) { return; }
+            var rec = activeRecord;
+
+            editingSurveyId = rec.Survey_ID;
+            editingDate = rec.Date;
+
+            loadVeoProfile();
+            updateVeoBanner();
+
+            document.getElementById("ward").value = rec.Ward || "";
+            document.getElementById("houseNo").value = rec.House_No || "";
+            document.getElementById("applicantName").value = rec.Applicant_Name || "";
+            document.getElementById("rationCard").value = String(rec.Phone || "").replace(/^'/, "");
+
+            document.getElementById("a1").checked = (rec.A1_FemaleHead === "ഉണ്ട്");
+            document.getElementById("a2").value = String(rec.A2_SingleWidow_Count || 0);
+            document.getElementById("a3").value = String(rec.A3_CriticalIllness_Count || 0);
+            document.getElementById("a4").value = String(rec.A4_NoRegularJob_Count || 0);
+            document.getElementById("a5").value = String(rec.A5_SchoolDropout_Count || 0);
+            document.getElementById("a6").value = String(rec.A6_Elderly65_Count || 0);
+            document.getElementById("a7").value = String(rec.A7_Disabled_Count || 0);
+            document.getElementById("a8").value = (rec.A8_Occupation && rec.A8_Occupation !== "ബാധകമല്ല") ? rec.A8_Occupation : "";
+            document.getElementById("a9").checked = (rec.A9_Asraya === "ഉണ്ട്");
+
+            setRadioValue("b_land", rec.B1_B2_LandType || "none");
+            setRadioValue("b_house", rec.B3_HouseCondition || "good");
+            document.getElementById("b4").checked = (rec.B4_NoToilet === "അതെ");
+            document.getElementById("b5").checked = (rec.B5_NoWater === "അതെ");
+            document.getElementById("b6").checked = (rec.B6_NoElectricity === "അതെ");
+
+            document.getElementById("saveBtn").textContent = "മാറ്റങ്ങൾ സേവ് ചെയ്യുക";
+            recalculate();
+            showView("formView");
+        }
+
+        function getSelectedRadio(name) {
+            var radios = document.getElementsByName(name);
+            var i = 0;
+            for (i = 0; i < radios.length; i++) {
+                if (radios[i].checked === true) {
+                    return radios[i].value;
+                }
+            }
+            return "none";
+        }
+
+        function getCountValue(id) {
+            var v = parseInt(document.getElementById(id).value, 10);
+            if (isNaN(v) || v < 0) { return 0; }
+            if (v > 5) { return 5; }
+            return v;
+        }
+
+        function recalculate() {
+            var a1 = document.getElementById("a1").checked ? 5 : 0;
+            document.getElementById("a1Pts").textContent = a1;
+
+            var a2c = getCountValue("a2");
+            document.getElementById("a2Pts").textContent = a2c * 5;
+
+            var a3c = getCountValue("a3");
+            document.getElementById("a3Pts").textContent = a3c * 5;
+
+            var a4c = getCountValue("a4");
+            document.getElementById("a4Pts").textContent = a4c * 5;
+
+            var a5c = getCountValue("a5");
+            document.getElementById("a5Pts").textContent = a5c * 5;
+
+            var a6c = getCountValue("a6");
+            document.getElementById("a6Pts").textContent = a6c * 5;
+
+            var a7c = getCountValue("a7");
+            document.getElementById("a7Pts").textContent = a7c * 10;
+
+            var a8Val = document.getElementById("a8").value;
+            var a8 = a8Val !== "" ? 10 : 0;
+
+            var a9 = document.getElementById("a9").checked ? 5 : 0;
+            document.getElementById("a9Pts").textContent = a9;
+
+            var partA = a1 + (a2c * 5) + (a3c * 5) + (a4c * 5) + (a5c * 5) + (a6c * 5) + (a7c * 10) + a8 + a9;
+
+            var land = getSelectedRadio("b_land");
+            var landScore = 0;
+            if (land === "poramboke") { landScore = 20; }
+            else if (land === "landless") { landScore = 10; }
+
+            var house = getSelectedRadio("b_house");
+            var houseScore = 0;
+            if (house === "houseless") { houseScore = 10; }
+            else if (house === "hut") { houseScore = 7; }
+            else if (house === "thatched") { houseScore = 5; }
+            else if (house === "dilapidated") { houseScore = 3; }
+
+            var b4 = document.getElementById("b4").checked ? 5 : 0;
+            var b5 = document.getElementById("b5").checked ? 5 : 0;
+            var b6 = document.getElementById("b6").checked ? 5 : 0;
+
+            var partB = landScore + houseScore + b4 + b5 + b6;
+            var total = partA + partB;
+
+            document.getElementById("scoreText").textContent = "ആകെ മാർക്ക്: " + total;
+            document.getElementById("scoreBreakdown").textContent = "എ: " + partA + " | ബി: " + partB;
+
+            var pill = document.getElementById("statusPill");
+            if (total >= 16) {
+                pill.textContent = "അർഹതയുണ്ട് (BPL)";
+                pill.className = "pill pill-eligible";
+            } else {
+                pill.textContent = "അർഹതയില്ല (APL)";
+                pill.className = "pill pill-ineligible";
+            }
+
+            return {
+                A1_FemaleHead: a1 > 0 ? "ഉണ്ട്" : "ഇല്ല",
+                A2_SingleWidow_Count: a2c,
+                A3_CriticalIllness_Count: a3c,
+                A4_NoRegularJob_Count: a4c,
+                A5_SchoolDropout_Count: a5c,
+                A6_Elderly65_Count: a6c,
+                A7_Disabled_Count: a7c,
+                A8_Occupation: a8Val !== "" ? a8Val : "ബാധകമല്ല",
+                A9_Asraya: a9 > 0 ? "ഉണ്ട്" : "ഇല്ല",
+                B1_B2_LandType: land,
+                B3_HouseCondition: house,
+                B4_NoToilet: b4 > 0 ? "അതെ" : "അല്ല",
+                B5_NoWater: b5 > 0 ? "അതെ" : "അല്ല",
+                B6_NoElectricity: b6 > 0 ? "അതെ" : "അല്ല",
+                PartA_Score: partA,
+                PartB_Score: partB,
+                Total_Score: total,
+                Final_Status: total >= 16 ? "BPL" : "APL"
+            };
+        }
+
+        function escapeHtml(text) {
+            if (text === null || text === undefined) { return ""; }
+            return String(text)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function getLandLabel(val) {
+            if (val === "poramboke") { return { label: "പുറമ്പോക്കിൽ താമസിക്കുന്നവർ", score: 20 }; }
+            if (val === "landless") { return { label: "വീടുവയ്ക്കുന്നതിന് ഭൂമിയില്ല", score: 10 }; }
+            return { label: "സ്വന്തമായി ഭൂമിയുണ്ട്", score: 0 };
+        }
+
+        function getHouseLabel(val) {
+            if (val === "houseless") { return { label: "എ. വീടില്ല", score: 10 }; }
+            if (val === "hut") { return { label: "ബി. കുടിൽ", score: 7 }; }
+            if (val === "thatched") { return { label: "സി. ഓല / പുല്ല് മേഞ്ഞത്", score: 5 }; }
+            if (val === "dilapidated") { return { label: "ഡി. ഭാഗികമായി പൂർത്തിയായത് / ജീർണ്ണിച്ചത്", score: 3 }; }
+            return { label: "നല്ല / പൂർത്തിയായ വീടുണ്ട്", score: 0 };
+        }
+
+        function getCertificationParagraph(totalScore) {
+            var eligibilityText = totalScore >= 16
+                ? "ബിപിഎൽ സാക്ഷ്യപത്രത്തിനു അർഹതയുള്ള കുടുംബമാണെന്ന വിവരം സാക്ഷ്യപ്പെടുത്തുന്നു."
+                : "ബിപിഎൽ സാക്ഷ്യപത്രത്തിനു അർഹതയില്ലാത്ത കുടുംബമാണെന്ന വിവരം സാക്ഷ്യപ്പെടുത്തുന്നു.";
+            return "സ.ഉ.(കൈ) നം 16/2011/തസ്വഭവ പ്രകാരം ദരിദ്ര കുടുംബങ്ങളുടെ പട്ടിക തയ്യാറാക്കുന്നതിനുള്ള സൂചകങ്ങൾ പരിശോധിച്ചതിൽ നിന്നും ടി കുടുംബത്തിനു ലഭിച്ച മാർക്ക് " + totalScore + " ആണ്. " + eligibilityText;
+        }
+
+        function copyTextToClipboard(text) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).catch(function () {
+                    fallbackCopy(text);
+                });
+            } else {
+                fallbackCopy(text);
+            }
+        }
+
+        function fallbackCopy(text) {
+            var textarea = document.createElement("textarea");
+            textarea.value = text;
+            textarea.style.position = "fixed";
+            textarea.style.left = "-9999px";
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand("copy");
+            } catch (e) {
+                // Ignore copy error
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function buildTableRowsHtml(rec) {
+            var a1s = rec.A1_FemaleHead === "ഉണ്ട്" ? 5 : 0;
+            var a2c = parseInt(rec.A2_SingleWidow_Count, 10) || 0;
+            var a3c = parseInt(rec.A3_CriticalIllness_Count, 10) || 0;
+            var a4c = parseInt(rec.A4_NoRegularJob_Count, 10) || 0;
+            var a5c = parseInt(rec.A5_SchoolDropout_Count, 10) || 0;
+            var a6c = parseInt(rec.A6_Elderly65_Count, 10) || 0;
+            var a7c = parseInt(rec.A7_Disabled_Count, 10) || 0;
+            var a8s = (rec.A8_Occupation && rec.A8_Occupation !== "ബാധകമല്ല") ? 10 : 0;
+            var a9s = rec.A9_Asraya === "ഉണ്ട്" ? 5 : 0;
+
+            var land = getLandLabel(rec.B1_B2_LandType);
+            var house = getHouseLabel(rec.B3_HouseCondition);
+            var b4s = rec.B4_NoToilet === "അതെ" ? 5 : 0;
+            var b5s = rec.B5_NoWater === "അതെ" ? 5 : 0;
+            var b6s = rec.B6_NoElectricity === "അതെ" ? 5 : 0;
+
+            var html = "";
+            html += '<tr class="print-section-row"><td colspan="4">എ. ശേഷിക്കുറവിനെ അടിസ്ഥാനമാക്കിയുള്ള സൂചകങ്ങൾ</td></tr>';
+            html += '<tr><td class="print-center">1</td><td>സ്ത്രീ ഗൃഹനാഥയായ കുടുംബം (05)</td><td class="print-center">' + escapeHtml(rec.A1_FemaleHead) + '</td><td class="print-right">' + a1s + '</td></tr>';
+            html += '<tr><td class="print-center">2</td><td>അവിവാഹിതയായ അമ്മ / ഉപേക്ഷിക്കപ്പെട്ട സ്ത്രീ / വിധവ (ഒരാൾക്ക് 05)</td><td class="print-center">' + a2c + ' പേർ</td><td class="print-right">' + (a2c * 5) + '</td></tr>';
+            html += '<tr><td class="print-center">3</td><td>മാരകമായ രോഗങ്ങൾ (ഒരാൾക്ക് 05)</td><td class="print-center">' + a3c + ' പേർ</td><td class="print-right">' + (a3c * 5) + '</td></tr>';
+            html += '<tr><td class="print-center">4</td><td>സ്ഥിരവരുമാനമുള്ള തൊഴിൽ ഇല്ലാത്തവർ (ഒരാൾക്ക് 05)</td><td class="print-center">' + a4c + ' പേർ</td><td class="print-right">' + (a4c * 5) + '</td></tr>';
+            html += '<tr><td class="print-center">5</td><td>സ്കൂൾ വിദ്യാഭ്യാസം ഉപേക്ഷിച്ചവർ — 20 വയസ്സിൽ താഴെ (ഒരാൾക്ക് 05)</td><td class="print-center">' + a5c + ' പേർ</td><td class="print-right">' + (a5c * 5) + '</td></tr>';
+            html += '<tr><td class="print-center">6</td><td>വൃദ്ധർ — 65 വയസ്സിന് മുകളിൽ (ഒരാൾക്ക് 05)</td><td class="print-center">' + a6c + ' പേർ</td><td class="print-right">' + (a6c * 5) + '</td></tr>';
+            html += '<tr><td class="print-center">7</td><td>ശാരീരിക / മാനസിക വെല്ലുവിളികൾ നേരിടുന്നവർ (ഒരാൾക്ക് 10)</td><td class="print-center">' + a7c + ' പേർ</td><td class="print-right">' + (a7c * 10) + '</td></tr>';
+            html += '<tr><td class="print-center">8</td><td>പ്രത്യേക വിഭാഗം / മുഖ്യതൊഴിൽ (10)</td><td class="print-center">' + escapeHtml(rec.A8_Occupation || "ബാധകമല്ല") + '</td><td class="print-right">' + a8s + '</td></tr>';
+            html += '<tr><td class="print-center">9</td><td>ആശ്രയ ഗുണഭോക്താവ് (05)</td><td class="print-center">' + escapeHtml(rec.A9_Asraya) + '</td><td class="print-right">' + a9s + '</td></tr>';
+            html += '<tr class="print-total-row"><td colspan="3" class="print-right">ആകെ (എ)</td><td class="print-right">' + rec.PartA_Score + '</td></tr>';
+
+            html += '<tr class="print-section-row"><td colspan="4">ബി. ഉടമസ്ഥാവകാശങ്ങളെ അടിസ്ഥാനമാക്കിയുള്ള സൂചകങ്ങൾ</td></tr>';
+            html += '<tr><td class="print-center">1 &amp; 2</td><td>വീടുവയ്ക്കുന്നതിന് ഭൂമിയില്ല (10) / പുറമ്പോക്കിൽ താമസിക്കുന്നവർ (20)</td><td class="print-center">' + land.label + '</td><td class="print-right">' + land.score + '</td></tr>';
+            html += '<tr><td class="print-center">3</td><td>വീടിന്റെ സ്ഥിതി</td><td class="print-center">' + house.label + '</td><td class="print-right">' + house.score + '</td></tr>';
+            html += '<tr><td class="print-center">4</td><td>സുരക്ഷിതമായ കക്കൂസില്ല (05)</td><td class="print-center">' + escapeHtml(rec.B4_NoToilet) + '</td><td class="print-right">' + b4s + '</td></tr>';
+            html += '<tr><td class="print-center">5</td><td>500 മീ. ചുറ്റളവിൽ കുടിവെള്ളം ലഭ്യമല്ല (കുന്നിൻ പ്രദേശം: 100 മീ.) (05)</td><td class="print-center">' + escapeHtml(rec.B5_NoWater) + '</td><td class="print-right">' + b5s + '</td></tr>';
+            html += '<tr><td class="print-center">6</td><td>വൈദ്യുതി ലഭ്യമല്ല (05)</td><td class="print-center">' + escapeHtml(rec.B6_NoElectricity) + '</td><td class="print-right">' + b6s + '</td></tr>';
+            html += '<tr class="print-total-row"><td colspan="3" class="print-right">ആകെ (ബി)</td><td class="print-right">' + rec.PartB_Score + '</td></tr>';
+            html += '<tr class="print-total-row"><td colspan="3" class="print-right">ആകെ മാർക്ക് (എ + ബി)</td><td class="print-right">' + rec.Total_Score + '</td></tr>';
+            return html;
+        }
+
+        function openDetail(index) {
+            activeRecord = allRecords[index];
+            var rec = activeRecord;
+            var html = "";
+            html += '<h2>' + escapeHtml(rec.Applicant_Name) + ' (' + escapeHtml(rec.Ward) + ')</h2>';
+            html += '<p style="font-size:0.86rem;color:var(--muted);margin-bottom:10px;">വീട്ടുനമ്പർ: ' + escapeHtml(rec.House_No) + ' | റേഷൻ കാർഡ് നമ്പർ: ' + escapeHtml(rec.Phone) + ' | തീയതി: ' + escapeHtml(rec.Date) + '</p>';
+            html += '<table class="detail-table"><thead><tr><th>ക്ര.നം.</th><th>സൂചകങ്ങൾ</th><th>എണ്ണം / വിവരണം</th><th>മാർക്ക്</th></tr></thead><tbody>';
+            html += buildTableRowsHtml(rec);
+            html += '</tbody></table>';
+            html += '<div class="cert-box">' + escapeHtml(getCertificationParagraph(Number(rec.Total_Score))) + '</div>';
+
+            document.getElementById("detailContent").innerHTML = html;
+            showView("detailView");
+        }
+
+        function printCurrentRecord() {
+            if (!activeRecord) { return; }
+            var rec = activeRecord;
+            var veo = loadVeoProfile();
+            var certText = getCertificationParagraph(Number(rec.Total_Score));
+
+            // Auto-copy certification paragraph to clipboard when Generate PDF is clicked
+            copyTextToClipboard(certText);
+
+            // Remove word "സർക്കിൾ" (or "circle") from Place only
+            var placeText = veo.circle
+                ? veo.circle.replace(/\s*സർക്കിൾ\s*/g, "").replace(/\s*circle\s*/gi, "").trim()
+                : "__________________";
+            if (placeText === "") {
+                placeText = "__________________";
+            }
+
+            var veoSignLines = "<strong>Sd/-</strong><br>";
+            if (veo.name) { veoSignLines += '<strong>' + escapeHtml(veo.name) + '</strong><br>'; }
+            if (veo.grade) { veoSignLines += escapeHtml(veo.grade) + '<br>'; }
+            if (veo.circle) { veoSignLines += escapeHtml(veo.circle) + '<br>'; }
+            if (veo.panchayath) { veoSignLines += escapeHtml(veo.panchayath); }
+            if (!veo.name && !veo.grade && !veo.circle && !veo.panchayath) {
+                veoSignLines = '<strong>Sd/-</strong><br>വില്ലേജ് എക്സ്റ്റൻഷൻ ഓഫീസർ<br>ഒപ്പ് &amp; പേര്';
+            }
+
+            var panchayathHeading = veo.panchayath ? veo.panchayath : "ഗ്രാമപഞ്ചായത്ത്";
+
+            var html = "";
+            // PAGE 1: Headings, Meta & Score Table up to Total (A+B)
+            html += '<div class="print-header">';
+            html += '<h1>' + escapeHtml(panchayathHeading) + '</h1>';
+            html += '<h2>സ.ഉ.(കൈ) നം 16/2011/തസ്വഭവ പ്രകാരം ദരിദ്ര കുടുംബങ്ങളുടെ പട്ടിക തയ്യാറാക്കുന്നതിനുള്ള സൂചകങ്ങൾ</h2>';
+            html += '</div>';
+
+            html += '<table class="print-meta">';
+            html += '<tr><td><strong>അപേക്ഷകന്റെ പേര്:</strong> ' + escapeHtml(rec.Applicant_Name) + '</td><td><strong>വാർഡ്:</strong> ' + escapeHtml(rec.Ward) + '</td></tr>';
+            html += '<tr><td><strong>വീട്ടുനമ്പർ:</strong> ' + escapeHtml(rec.House_No) + '</td><td><strong>റേഷൻ കാർഡ് നമ്പർ:</strong> ' + escapeHtml(rec.Phone) + '</td></tr>';
+            html += '<tr><td colspan="2"><strong>തീയതി:</strong> ' + escapeHtml(rec.Date) + '</td></tr>';
+            html += '</table>';
+
+            html += '<table class="print-table"><thead><tr>';
+            html += '<th style="width:9%;" class="print-center">ക്ര.നം.</th>';
+            html += '<th style="width:55%;">സൂചകങ്ങൾ</th>';
+            html += '<th style="width:22%;" class="print-center">എണ്ണം / വിവരണം</th>';
+            html += '<th style="width:14%;" class="print-right">ലഭിച്ച മാർക്ക്</th>';
+            html += '</tr></thead><tbody>';
+            html += buildTableRowsHtml(rec);
+            html += '</tbody></table>';
+
+            // PAGE 2: Certification Paragraph & VEO Signature
+            html += '<div class="print-page-2">';
+            html += '<p class="print-cert">' + escapeHtml(certText) + '</p>';
+            html += '<div class="print-sign">';
+            html += '<span>സ്ഥലം: ' + escapeHtml(placeText) + '<br>തീയതി: ' + escapeHtml(rec.Date) + '</span>';
+            html += '<span style="text-align:right;">' + veoSignLines + '</span>';
+            html += '</div>';
+            html += '</div>';
+
+            document.getElementById("printReport").innerHTML = html;
+
+            var oldTitle = document.title;
+            document.title = "BPL_" + rec.Ward + "_" + String(rec.Applicant_Name).replace(/\s+/g, "_");
+            window.print();
+            document.title = oldTitle;
+        }
+
+        function renderList() {
+            var query = document.getElementById("searchInput").value.toLowerCase();
+            var container = document.getElementById("recordsContainer");
+
+            if (allRecords.length === 0) {
+                container.innerHTML = '<div class="loading-text">വിവരങ്ങൾ ഒന്നും രേഖപ്പെടുത്തിയിട്ടില്ല. "+ പുതിയ സർവേ" അമർത്തുക.</div>';
+                return;
+            }
+
+            var html = "";
+            var i = 0;
+            for (i = 0; i < allRecords.length; i++) {
+                var r = allRecords[i];
+                var hay = (String(r.Applicant_Name) + " " + String(r.Ward) + " " + String(r.House_No) + " " + String(r.Phone)).toLowerCase();
+                if (query !== "" && hay.indexOf(query) === -1) {
+                    continue;
+                }
+                var isBpl = Number(r.Total_Score) >= 16;
+                html += '<div class="record-card" onclick="openDetail(' + i + ')">';
+                html += '<div class="record-info">';
+                html += '<h3>' + escapeHtml(r.Applicant_Name) + '</h3>';
+                html += '<div class="record-meta">' + escapeHtml(r.Ward) + ' • വീട്ടുനമ്പർ: ' + escapeHtml(r.House_No) + ' • റേഷൻ കാർഡ്: ' + escapeHtml(r.Phone) + '</div>';
+                html += '</div>';
+                html += '<div class="record-badge">';
+                html += '<div style="font-weight:700;font-size:0.95rem;">' + escapeHtml(r.Total_Score) + ' മാർക്ക്</div>';
+                html += '<span class="pill ' + (isBpl ? 'pill-eligible' : 'pill-ineligible') + '">' + (isBpl ? 'BPL' : 'APL') + '</span>';
+                html += '</div></div>';
+            }
+
+            if (html === "") {
+                container.innerHTML = '<div class="loading-text">തിരയലിന് അനുയോജ്യമായ വിവരങ്ങളില്ല.</div>';
+            } else {
+                container.innerHTML = html;
+            }
+        }
+
+        function fetchRecords() {
+            var container = document.getElementById("recordsContainer");
+            if (API_URL === "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL") {
+                container.innerHTML = '<div class="loading-text">ദയവായി <code>API_URL</code>-ൽ നിങ്ങളുടെ Apps Script Web App URL നൽകുക.</div>';
+                return;
+            }
+            container.innerHTML = '<div class="loading-text">Google Sheet-ൽ നിന്നും വിവരങ്ങൾ ലഭ്യമാക്കുന്നു...</div>';
+            fetch(API_URL)
+                .then(function (res) { return res.json(); })
+                .then(function (data) {
+                    allRecords = data;
+                    renderList();
+                })
+                .catch(function (err) {
+                    container.innerHTML = '<div class="loading-text">ഡാറ്റ ലോഡ് ചെയ്യാനായില്ല: ' + escapeHtml(err.message) + '</div>';
+                });
+        }
+
+        function saveSurvey(event) {
+            event.preventDefault();
+            if (API_URL === "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL") {
+                alert("ദയവായി API_URL-ൽ നിങ്ങളുടെ Apps Script Web App URL നൽകുക.");
+                return false;
+            }
+
+            var isEditing = (editingSurveyId !== null);
+            var scores = recalculate();
+            var payload = {
+                action: isEditing ? "update" : "create",
+                Survey_ID: isEditing ? editingSurveyId : "BPL-" + Date.now(),
+                Date: isEditing ? editingDate : new Date().toLocaleDateString("en-GB"),
+                Ward: document.getElementById("ward").value,
+                House_No: document.getElementById("houseNo").value,
+                Applicant_Name: document.getElementById("applicantName").value,
+                Phone: document.getElementById("rationCard").value,
+                A1_FemaleHead: scores.A1_FemaleHead,
+                A2_SingleWidow_Count: scores.A2_SingleWidow_Count,
+                A3_CriticalIllness_Count: scores.A3_CriticalIllness_Count,
+                A4_NoRegularJob_Count: scores.A4_NoRegularJob_Count,
+                A5_SchoolDropout_Count: scores.A5_SchoolDropout_Count,
+                A6_Elderly65_Count: scores.A6_Elderly65_Count,
+                A7_Disabled_Count: scores.A7_Disabled_Count,
+                A8_Occupation: scores.A8_Occupation,
+                A9_Asraya: scores.A9_Asraya,
+                B1_B2_LandType: scores.B1_B2_LandType,
+                B3_HouseCondition: scores.B3_HouseCondition,
+                B4_NoToilet: scores.B4_NoToilet,
+                B5_NoWater: scores.B5_NoWater,
+                B6_NoElectricity: scores.B6_NoElectricity,
+                PartA_Score: scores.PartA_Score,
+                PartB_Score: scores.PartB_Score,
+                Total_Score: scores.Total_Score,
+                Final_Status: scores.Final_Status
+            };
+
+            var btn = document.getElementById("saveBtn");
+            btn.disabled = true;
+            btn.textContent = "സേവ് ചെയ്യുന്നു...";
+
+            fetch(API_URL, {
+                method: "POST",
+                body: JSON.stringify(payload)
+            })
+                .then(function (res) { return res.json(); })
+                .then(function () {
+                    btn.disabled = false;
+                    btn.textContent = "Google Sheet-ൽ സേവ് ചെയ്യുക";
+
+                    var idx = -1;
+                    if (isEditing) {
+                        var i = 0;
+                        for (i = 0; i < allRecords.length; i++) {
+                            if (String(allRecords[i].Survey_ID) === String(payload.Survey_ID)) {
+                                allRecords[i] = payload;
+                                idx = i;
+                                break;
+                            }
+                        }
+                        alert("മാറ്റങ്ങൾ വിജയകരമായി അപ്ഡേറ്റ് ചെയ്തു!");
+                    } else {
+                        allRecords.unshift(payload);
+                        idx = 0;
+                        alert("വിവരങ്ങൾ വിജയകരമായി സേവ് ചെയ്തു!");
+                    }
+
+                    editingSurveyId = null;
+                    editingDate = null;
+                    renderList();
+                    openDetail(idx);
+                })
+                .catch(function (err) {
+                    btn.disabled = false;
+                    btn.textContent = isEditing ? "മാറ്റങ്ങൾ സേവ് ചെയ്യുക" : "Google Sheet-ൽ സേവ് ചെയ്യുക";
+                    alert("സേവ് ചെയ്യാൻ സാധിച്ചില്ല: " + err.message);
+                });
+
+            return false;
+        }
+
+        initWards();
+        initPersonCounts();
+        loadVeoProfile();
+        updateVeoBanner();
+        fetchRecords();
+    </script>
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", function () {
+                navigator.serviceWorker.register("./sw.js").catch(function (err) {
+                    console.log("Service Worker registration failed:", err);
+                });
+            });
+        }
+    </script>
+</body>
+
+</html>
