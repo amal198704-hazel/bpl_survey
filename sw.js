@@ -1,4 +1,4 @@
-var CACHE_NAME = "bpl-survey-v1.02";
+var CACHE_NAME = "bpl-survey-v1.03";
 var FILES_TO_CACHE = [
   "./",
   "./index.html",
